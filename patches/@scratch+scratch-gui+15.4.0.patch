@@ -1,5 +1,5 @@
 diff --git a/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx b/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
-index 7f8a5fc..ca0bd67 100644
+index 7f8a5fc..4901f08 100644
 --- a/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
 +++ b/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
 @@ -114,7 +114,7 @@ const SpriteSelectorComponent = function (props) {
@@ -7,11 +7,11 @@ index 7f8a5fc..ca0bd67 100644
              <ActionMenu
                  className={styles.addButton}
 -                img={spriteIcon}
-+                img={paintIcon}
++                img={searchIcon}
                  moreButtons={[
                      {
                          title: intl.formatMessage(messages.addSpriteFromFile),
-@@ -124,23 +124,15 @@ const SpriteSelectorComponent = function (props) {
+@@ -124,14 +124,10 @@ const SpriteSelectorComponent = function (props) {
                          fileChange: onSpriteUpload,
                          fileInput: spriteFileInput,
                          fileMultiple: true
@@ -23,26 +23,15 @@ index 7f8a5fc..ca0bd67 100644
                          title: intl.formatMessage(messages.addSpriteFromPaint),
                          img: paintIcon,
 -                        onClick: onPaintSpriteClick // TODO need real function for this
--                    }, {
--                        title: intl.formatMessage(messages.addSpriteFromLibrary),
--                        img: searchIcon,
--                        onClick: onNewSpriteClick
 +                        onClick: onPaintSpriteClick
-                     }
-                 ]}
--                title={intl.formatMessage(messages.addSpriteFromLibrary)}
-+                title={intl.formatMessage(messages.addSpriteFromPaint)}
-                 tooltipPlace={isRtl(intl.locale) ? 'right' : 'left'}
--                onClick={onNewSpriteClick}
-+                onClick={onPaintSpriteClick}
-             />
-         </Box>
-     );
+                     }, {
+                         title: intl.formatMessage(messages.addSpriteFromLibrary),
+                         img: searchIcon,
 diff --git a/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx b/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
-index 277b4fd..bd4ff46 100644
+index 277b4fd..c81d4da 100644
 --- a/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
 +++ b/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
-@@ -106,23 +106,15 @@ const StageSelector = props => {
+@@ -106,10 +106,6 @@ const StageSelector = props => {
                          fileChange: onBackdropFileUpload,
                          fileInput: fileInputRef,
                          fileMultiple: true
@@ -53,39 +42,20 @@ index 277b4fd..bd4ff46 100644
                      }, {
                          title: intl.formatMessage(messages.addBackdropFromPaint),
                          img: paintIcon,
-                         onClick: onEmptyBackdropClick
--                    }, {
--                        title: intl.formatMessage(messages.addBackdropFromLibrary),
--                        img: searchIcon,
--                        onClick: onNewBackdropClick
-                     }
-                 ]}
--                title={intl.formatMessage(messages.addBackdropFromLibrary)}
-+                title={intl.formatMessage(messages.addBackdropFromPaint)}
-                 tooltipPlace={isRtl(intl.locale) ? 'right' : 'left'}
--                onClick={onNewBackdropClick}
-+                onClick={onEmptyBackdropClick}
-             />
-         </Box>
-     );
 diff --git a/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx b/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx
-index 992cbed..0effa14 100644
+index 992cbed..5fce1f1 100644
 --- a/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx
 +++ b/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx
-@@ -343,9 +343,9 @@ class CostumeTab extends React.Component {
-                 ariaRole={ariaRole}
-                 buttons={[
-                     {
--                        title: intl.formatMessage(addLibraryMessage),
--                        img: addLibraryIcon,
--                        onClick: addLibraryFunc
-+                        title: intl.formatMessage(messages.addBlankCostumeMsg),
-+                        img: paintIcon,
-+                        onClick: this.handleNewBlankCostume
-                     },
-                     {
-                         title: intl.formatMessage(addFileMessage),
-@@ -356,20 +356,10 @@ class CostumeTab extends React.Component {
+@@ -329,7 +329,7 @@ class CostumeTab extends React.Component {
+         const addFileMessage = isStage ? messages.addFileBackdropMsg : messages.addFileCostumeMsg;
+         const addSurpriseFunc = isStage ? this.handleSurpriseBackdrop : this.handleSurpriseCostume;
+         const addLibraryFunc = isStage ? this.handleNewBackdropClick : this.handleNewCostumeClick;
+-        const addLibraryIcon = isStage ? addLibraryBackdropIcon : addLibraryCostumeIcon;
++        const addLibraryIcon = isStage ? addLibraryBackdropIcon : searchIcon;
+ 
+         const costumeData = target.costumes ? target.costumes.map(costume => ({
+             name: costume.name,
+@@ -356,11 +356,6 @@ class CostumeTab extends React.Component {
                          fileInput: this.setFileInput,
                          fileMultiple: true
                      },
@@ -97,15 +67,6 @@ index 992cbed..0effa14 100644
                      {
                          title: intl.formatMessage(messages.addBlankCostumeMsg),
                          img: paintIcon,
-                         onClick: this.handleNewBlankCostume
--                    },
--                    {
--                        title: intl.formatMessage(addLibraryMessage),
--                        img: searchIcon,
--                        onClick: addLibraryFunc
-                     }
-                 ]}
-                 dragType={DragConstants.COSTUME}
 diff --git a/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx b/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx
 index 63b5386..b1c8b31 100644
 --- a/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx

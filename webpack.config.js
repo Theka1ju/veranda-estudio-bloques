@@ -52,6 +52,11 @@ const config = new ScratchWebpackConfigBuilder({
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/]decks[\/]index\.jsx$/, path.join(__dirname, 'src/stubs/decks.js')))
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/]decks[\/]translate-image\.js$/, path.join(__dirname, 'src/stubs/translate-image.js')))
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/]extensions[\/]index\.jsx$/, path.join(__dirname, 'src/extensions.jsx')))
+    // Biblioteca Veranda (arte propio) en lugar de la de Scratch, y sin sus etiquetas.
+    .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/](sprites|backdrops|costumes)\.json$/, resource => {
+        resource.request = path.join(__dirname, `src/library/modules/${path.basename(resource.request, '.json')}.js`);
+    }))
+    .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/](sprite|backdrop)-tags(\.js)?$/, path.join(__dirname, 'src/library/modules/tags.js')))
     // Logos de Scratch (barra de menú oculta, modo incrustado y temas): no se distribuyen.
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/(scratch-logo(-android)?|cat_logo|nineties_logo|prehistoric-logo)\.svg$/, path.join(__dirname, 'src/stubs/blank.svg')))
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/generated[\/]microbit-hex-url\.cjs$/, path.join(__dirname, 'src/stubs/microbit-hex-url.cjs')))
