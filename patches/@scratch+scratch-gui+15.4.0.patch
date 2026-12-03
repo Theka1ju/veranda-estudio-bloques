@@ -1,0 +1,144 @@
+diff --git a/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx b/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
+index 7f8a5fc..ca0bd67 100644
+--- a/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
++++ b/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
+@@ -114,7 +114,7 @@ const SpriteSelectorComponent = function (props) {
+             />
+             <ActionMenu
+                 className={styles.addButton}
+-                img={spriteIcon}
++                img={paintIcon}
+                 moreButtons={[
+                     {
+                         title: intl.formatMessage(messages.addSpriteFromFile),
+@@ -124,23 +124,15 @@ const SpriteSelectorComponent = function (props) {
+                         fileChange: onSpriteUpload,
+                         fileInput: spriteFileInput,
+                         fileMultiple: true
+-                    }, {
+-                        title: intl.formatMessage(messages.addSpriteFromSurprise),
+-                        img: surpriseIcon,
+-                        onClick: onSurpriseSpriteClick // TODO need real function for this
+                     }, {
+                         title: intl.formatMessage(messages.addSpriteFromPaint),
+                         img: paintIcon,
+-                        onClick: onPaintSpriteClick // TODO need real function for this
+-                    }, {
+-                        title: intl.formatMessage(messages.addSpriteFromLibrary),
+-                        img: searchIcon,
+-                        onClick: onNewSpriteClick
++                        onClick: onPaintSpriteClick
+                     }
+                 ]}
+-                title={intl.formatMessage(messages.addSpriteFromLibrary)}
++                title={intl.formatMessage(messages.addSpriteFromPaint)}
+                 tooltipPlace={isRtl(intl.locale) ? 'right' : 'left'}
+-                onClick={onNewSpriteClick}
++                onClick={onPaintSpriteClick}
+             />
+         </Box>
+     );
+diff --git a/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx b/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
+index 277b4fd..bd4ff46 100644
+--- a/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
++++ b/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
+@@ -106,23 +106,15 @@ const StageSelector = props => {
+                         fileChange: onBackdropFileUpload,
+                         fileInput: fileInputRef,
+                         fileMultiple: true
+-                    }, {
+-                        title: intl.formatMessage(messages.addBackdropFromSurprise),
+-                        img: surpriseIcon,
+-                        onClick: onSurpriseBackdropClick
+                     }, {
+                         title: intl.formatMessage(messages.addBackdropFromPaint),
+                         img: paintIcon,
+                         onClick: onEmptyBackdropClick
+-                    }, {
+-                        title: intl.formatMessage(messages.addBackdropFromLibrary),
+-                        img: searchIcon,
+-                        onClick: onNewBackdropClick
+                     }
+                 ]}
+-                title={intl.formatMessage(messages.addBackdropFromLibrary)}
++                title={intl.formatMessage(messages.addBackdropFromPaint)}
+                 tooltipPlace={isRtl(intl.locale) ? 'right' : 'left'}
+-                onClick={onNewBackdropClick}
++                onClick={onEmptyBackdropClick}
+             />
+         </Box>
+     );
+diff --git a/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx b/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx
+index 992cbed..0effa14 100644
+--- a/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx
++++ b/node_modules/@scratch/scratch-gui/src/containers/costume-tab.jsx
+@@ -343,9 +343,9 @@ class CostumeTab extends React.Component {
+                 ariaRole={ariaRole}
+                 buttons={[
+                     {
+-                        title: intl.formatMessage(addLibraryMessage),
+-                        img: addLibraryIcon,
+-                        onClick: addLibraryFunc
++                        title: intl.formatMessage(messages.addBlankCostumeMsg),
++                        img: paintIcon,
++                        onClick: this.handleNewBlankCostume
+                     },
+                     {
+                         title: intl.formatMessage(addFileMessage),
+@@ -356,20 +356,10 @@ class CostumeTab extends React.Component {
+                         fileInput: this.setFileInput,
+                         fileMultiple: true
+                     },
+-                    {
+-                        title: intl.formatMessage(messages.addSurpriseCostumeMsg),
+-                        img: surpriseIcon,
+-                        onClick: addSurpriseFunc
+-                    },
+                     {
+                         title: intl.formatMessage(messages.addBlankCostumeMsg),
+                         img: paintIcon,
+                         onClick: this.handleNewBlankCostume
+-                    },
+-                    {
+-                        title: intl.formatMessage(addLibraryMessage),
+-                        img: searchIcon,
+-                        onClick: addLibraryFunc
+                     }
+                 ]}
+                 dragType={DragConstants.COSTUME}
+diff --git a/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx b/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx
+index 63b5386..b1c8b31 100644
+--- a/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx
++++ b/node_modules/@scratch/scratch-gui/src/containers/sound-tab.jsx
+@@ -254,9 +254,9 @@ class SoundTab extends React.Component {
+                 ariaLabel={ariaLabel}
+                 ariaRole={ariaRole}
+                 buttons={[{
+-                    title: intl.formatMessage(messages.addSound),
+-                    img: addSoundFromLibraryIcon,
+-                    onClick: this.handleNewSoundFromLibraryClick
++                    title: intl.formatMessage(messages.fileUploadSound),
++                    img: fileUploadIcon,
++                    onClick: this.handleFileUploadClick
+                 }, {
+                     title: intl.formatMessage(messages.fileUploadSound),
+                     img: fileUploadIcon,
+@@ -265,18 +265,6 @@ class SoundTab extends React.Component {
+                     fileChange: this.handleSoundUpload,
+                     fileInput: this.setFileInput,
+                     fileMultiple: true
+-                }, {
+-                    title: intl.formatMessage(messages.surpriseSound),
+-                    img: surpriseIcon,
+-                    onClick: this.handleSurpriseSound
+-                }, {
+-                    title: intl.formatMessage(messages.recordSound),
+-                    img: addSoundFromRecordingIcon,
+-                    onClick: onNewSoundFromRecordingClick
+-                }, {
+-                    title: intl.formatMessage(messages.addSound),
+-                    img: searchIcon,
+-                    onClick: this.handleNewSoundFromLibraryClick
+                 }]}
+                 dragType={DragConstants.SOUND}
+                 isRtl={isRtl}
