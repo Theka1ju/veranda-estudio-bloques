@@ -18,6 +18,11 @@ import estacion from '!raw-loader!./fondo-estacion.svg?';
 import noche from '!raw-loader!./fondo-noche.svg?';
 import fiesta from '!raw-loader!./fondo-fiesta.svg?';
 import cuadricula from '!raw-loader!./fondo-cuadricula.svg?';
+import tlaloc from '!raw-loader!./perro-tlaloc.svg?';
+import yolotzin from '!raw-loader!./perro-yolotzin.svg?';
+import bruno from '!raw-loader!./perro-bruno.svg?';
+import koda from '!raw-loader!./perro-koda.svg?';
+import {PERSONAJES_TAG} from './modules/sprite-tags.js';
 
 const encoder = new TextEncoder();
 /** id del recurso → bytes del SVG, para storage.js. */
@@ -36,6 +41,7 @@ const sprite = (name, tags, costumes) => ({name, tags, isStage: false, variables
 const single = (name, svg, tags) => sprite(name, tags, [costume(name.toLowerCase(), svg, tags)]);
 
 const PIXEL = ['pixel', 'robot', 'personaje', 'veranda'];
+const PERSONAJE = name => [PERSONAJES_TAG, name.toLowerCase(), 'perro', 'personaje', 'veranda'];
 export const sprites = [
     sprite('Pixel', PIXEL, [
         costume('parado', pixelParado, PIXEL),
@@ -48,7 +54,11 @@ export const sprites = [
     single('Corazón', corazon, ['corazón', 'vida', 'amor']),
     single('Globo', globo, ['globo', 'fiesta']),
     single('Cangrejo', cangrejo, ['cangrejo', 'animal', 'playa']),
-    single('Flor', flor, ['flor', 'planta', 'jardín'])
+    single('Flor', flor, ['flor', 'planta', 'jardín']),
+    single('Tlaloc', tlaloc, PERSONAJE('Tlaloc')),
+    single('Yolotzin', yolotzin, PERSONAJE('Yolotzin')),
+    single('Bruno', bruno, PERSONAJE('Bruno')),
+    single('Koda', koda, PERSONAJE('Koda'))
 ];
 
 export const backdrops = [

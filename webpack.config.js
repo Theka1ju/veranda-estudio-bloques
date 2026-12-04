@@ -56,7 +56,8 @@ const config = new ScratchWebpackConfigBuilder({
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/](sprites|backdrops|costumes)\.json$/, resource => {
         resource.request = path.join(__dirname, `src/library/modules/${path.basename(resource.request, '.json')}.js`);
     }))
-    .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/](sprite|backdrop)-tags(\.js)?$/, path.join(__dirname, 'src/library/modules/tags.js')))
+    .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/]sprite-tags(\.js)?$/, path.join(__dirname, 'src/library/modules/sprite-tags.js')))
+    .addPlugin(new webpack.NormalModuleReplacementPlugin(/libraries[\/]backdrop-tags(\.js)?$/, path.join(__dirname, 'src/library/modules/tags.js')))
     // Logos de Scratch (barra de menú oculta, modo incrustado y temas): no se distribuyen.
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/(scratch-logo(-android)?|cat_logo|nineties_logo|prehistoric-logo)\.svg$/, path.join(__dirname, 'src/stubs/blank.svg')))
     .addPlugin(new webpack.NormalModuleReplacementPlugin(/generated[\/]microbit-hex-url\.cjs$/, path.join(__dirname, 'src/stubs/microbit-hex-url.cjs')))
